@@ -7,6 +7,7 @@ the following third-party material under its own license.
 |---|---|---|---|
 | Starter flows (derived; embedded Python `code` fields emptied) | `weftra/fixtures/starters/` | MIT | Copyright (c) 2024 Langflow |
 | Model catalog data, unmodified (github.com/BerriAI/litellm, commit 3fa4bbac) | `crates/nexura-catalog/data/model_prices_and_context_window.json` | MIT | Copyright (c) 2023 Berri AI |
+| OpenAI-compatible provider list (github.com/BerriAI/litellm, commit 3fa4bbac) | `crates/providers/nexura-openai/data/litellm_openai_like_providers.json` | MIT | Copyright (c) 2023 Berri AI |
 | Icon subset generated from Lucide | `weftra/web/src/lib/icons.gen.ts` | ISC | Copyright (c) Lucide Contributors |
 | Brand marks generated from Simple Icons (trademarks of their owners, used only to identify integrations) | `weftra/web/src/lib/icons.gen.ts` | CC0 1.0 | Simple Icons contributors |
 
