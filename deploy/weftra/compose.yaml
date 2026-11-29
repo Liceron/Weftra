@@ -1,0 +1,40 @@
+# Weftra (API + studio) in one container, SQLite on a volume.
+#   cp .env.example .env   # then fill WEFTRA_SUPERUSER_PASSWORD and WEFTRA_SECRET_KEY
+#   docker compose up -d --build
+#
+# Users log in (JWT access token + rotating refresh cookie); auto-login is off. The first start creates the
+# superuser from WEFTRA_SUPERUSER / WEFTRA_SUPERUSER_PASSWORD and refuses to start without a
+# password. Run, webhook, workflow and MCP endpoints accept per-user API keys (x-api-key).
+#
+# The port is published on 127.0.0.1 only. To expose it, put a TLS-terminating reverse proxy in front,
+# set WEFTRA_REFRESH_SECURE=true and WEFTRA_ACCESS_SECURE=true (cookies only over HTTPS), and
+# only then change the published address.
+name: weftra
+services:
+  weftra:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+      args: {PACKAGE: weftra-server, BIN: weftra, WEB_UI: "1"}
+    image: liceron/weftra:${WEFTRA_TAG:-latest}
+    command: ["--host", "0.0.0.0", "--port", "7860", "--allow-network",
+              "--db", "/app/data/weftra.db", "--files-dir", "/app/data/files", "--data-dir", "/app/data",
+              "--static-dir", "/app/web"]
+    env_file: .env
+    environment:
+      # auto-login on a network bind would make every visitor the superuser
+      WEFTRA_AUTO_LOGIN: ${WEFTRA_AUTO_LOGIN:-false}
+      WEFTRA_STARTERS_DIR: /app/starters
+    volumes: [flow-data:/app/data]
+    ports: ["127.0.0.1:${WEFTRA_HOST_PORT:-7860}:7860"]
+    healthcheck:
+      # readiness: runs SELECT 1 against the database (503 when it fails); /health is plain liveness
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7860/health_check"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+    stop_grace_period: 20s
+    restart: unless-stopped
+volumes:
+  flow-data: {}

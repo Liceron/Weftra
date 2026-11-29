@@ -1,0 +1,19 @@
+[package]
+name = "nexura-catalog"
+description = "Model catalog: context windows, capabilities and per-token prices for thousands of models."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["bundled"]
+# Embed data/model_prices_and_context_window.json (about 5 MB) into the binary.
+bundled = []
+
+[dependencies]
+nexura-core = { workspace = true }
+nexura-llm = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

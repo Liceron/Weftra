@@ -1,0 +1,767 @@
+{
+ "id": "c1cb7b3c-2589-4754-ac61-8cf88df4a07e",
+ "name": "Basic Prompting",
+ "description": "Perform basic prompting with an OpenAI model.",
+ "is_component": false,
+ "endpoint_name": null,
+ "tags": [
+  "chatbots"
+ ],
+ "last_tested_version": "1.8.0",
+ "data": {
+  "nodes": [
+   {
+    "id": "ChatInput-aB3dE",
+    "type": "genericNode",
+    "position": {
+     "x": 0,
+     "y": 100
+    },
+    "data": {
+     "id": "ChatInput-aB3dE",
+     "type": "ChatInput",
+     "display_name": "Chat Input",
+     "selected_output": "message",
+     "node": {
+      "template": {
+       "_type": "Component",
+       "code": {
+        "type": "code",
+        "name": "code",
+        "value": "# elided",
+        "required": true,
+        "show": true,
+        "advanced": true,
+        "dynamic": true,
+        "multiline": true,
+        "password": false,
+        "list": false,
+        "fileTypes": [],
+        "placeholder": "",
+        "title_case": false,
+        "info": ""
+       },
+       "input_value": {
+        "name": "input_value",
+        "display_name": "Input Text",
+        "type": "str",
+        "value": "",
+        "_input_type": "MultilineInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "multiline": true,
+        "input_types": [
+         "Message"
+        ]
+       },
+       "should_store_message": {
+        "name": "should_store_message",
+        "display_name": "Store Messages",
+        "type": "bool",
+        "value": true,
+        "_input_type": "BoolInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false
+       },
+       "sender": {
+        "name": "sender",
+        "display_name": "Sender Type",
+        "type": "str",
+        "value": "User",
+        "_input_type": "DropdownInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "options": [
+         "Machine",
+         "User"
+        ]
+       },
+       "sender_name": {
+        "name": "sender_name",
+        "display_name": "Sender Name",
+        "type": "str",
+        "value": "User",
+        "_input_type": "MessageTextInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "Message"
+        ],
+        "load_from_db": false
+       },
+       "session_id": {
+        "name": "session_id",
+        "display_name": "Session ID",
+        "type": "str",
+        "value": "",
+        "_input_type": "MessageTextInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "Message"
+        ],
+        "load_from_db": false
+       }
+      },
+      "outputs": [
+       {
+        "name": "message",
+        "display_name": "Chat Message",
+        "method": "message_response",
+        "types": [
+         "Message"
+        ],
+        "selected": "Message",
+        "cache": true,
+        "allows_loop": false,
+        "group_outputs": false,
+        "tool_mode": true,
+        "value": "__UNDEFINED__"
+       }
+      ],
+      "base_classes": [
+       "Message"
+      ],
+      "display_name": "Chat Input",
+      "description": "Chat Input",
+      "documentation": "",
+      "icon": "code",
+      "field_order": [
+       "input_value",
+       "should_store_message",
+       "sender",
+       "sender_name",
+       "session_id"
+      ],
+      "beta": false,
+      "legacy": false,
+      "frozen": false,
+      "tool_mode": false,
+      "metadata": {
+       "module": "lfx.components.x.ChatInput",
+       "component_class_name": "ChatInput"
+      },
+      "custom_fields": {},
+      "output_types": [],
+      "conditional_paths": [],
+      "lf_version": "1.8.0"
+     }
+    }
+   },
+   {
+    "id": "Prompt-Fg7hI",
+    "type": "genericNode",
+    "position": {
+     "x": 300,
+     "y": 100
+    },
+    "data": {
+     "id": "Prompt-Fg7hI",
+     "type": "Prompt",
+     "display_name": "Prompt Template",
+     "selected_output": "prompt",
+     "node": {
+      "template": {
+       "_type": "Component",
+       "code": {
+        "type": "code",
+        "name": "code",
+        "value": "# elided",
+        "required": true,
+        "show": true,
+        "advanced": true,
+        "dynamic": true,
+        "multiline": true,
+        "password": false,
+        "list": false,
+        "fileTypes": [],
+        "placeholder": "",
+        "title_case": false,
+        "info": ""
+       },
+       "template": {
+        "name": "template",
+        "display_name": "Template",
+        "type": "prompt",
+        "value": "Answer in one short sentence: {question}",
+        "_input_type": "PromptInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false
+       },
+       "question": {
+        "name": "question",
+        "display_name": "question",
+        "type": "str",
+        "value": "",
+        "_input_type": "MessageTextInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "Message",
+         "Text"
+        ],
+        "multiline": true
+       }
+      },
+      "outputs": [
+       {
+        "name": "prompt",
+        "display_name": "Prompt",
+        "method": "build_prompt",
+        "types": [
+         "Message"
+        ],
+        "selected": "Message",
+        "cache": true,
+        "allows_loop": false,
+        "group_outputs": false,
+        "tool_mode": true,
+        "value": "__UNDEFINED__"
+       }
+      ],
+      "base_classes": [
+       "Message"
+      ],
+      "display_name": "Prompt Template",
+      "description": "Prompt Template",
+      "documentation": "",
+      "icon": "code",
+      "field_order": [
+       "template",
+       "question"
+      ],
+      "beta": false,
+      "legacy": false,
+      "frozen": false,
+      "tool_mode": false,
+      "metadata": {
+       "module": "lfx.components.x.Prompt",
+       "component_class_name": "Prompt"
+      },
+      "custom_fields": {
+       "template": [
+        "question"
+       ]
+      },
+      "output_types": [],
+      "conditional_paths": [],
+      "lf_version": "1.8.0"
+     }
+    }
+   },
+   {
+    "id": "LanguageModelComponent-Jk9Lm",
+    "type": "genericNode",
+    "position": {
+     "x": 600,
+     "y": 100
+    },
+    "data": {
+     "id": "LanguageModelComponent-Jk9Lm",
+     "type": "LanguageModelComponent",
+     "display_name": "Language Model",
+     "selected_output": "text_output",
+     "node": {
+      "template": {
+       "_type": "Component",
+       "code": {
+        "type": "code",
+        "name": "code",
+        "value": "# elided",
+        "required": true,
+        "show": true,
+        "advanced": true,
+        "dynamic": true,
+        "multiline": true,
+        "password": false,
+        "list": false,
+        "fileTypes": [],
+        "placeholder": "",
+        "title_case": false,
+        "info": ""
+       },
+       "model": {
+        "name": "model",
+        "display_name": "Language Model",
+        "type": "model",
+        "value": [
+         {
+          "name": "gpt-4o-mini",
+          "icon": "OpenAI",
+          "provider": "OpenAI",
+          "metadata": {
+           "context_window": 128000
+          }
+         }
+        ],
+        "_input_type": "ModelInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "LanguageModel"
+        ],
+        "real_time_refresh": true
+       },
+       "api_key": {
+        "name": "api_key",
+        "display_name": "API Key",
+        "type": "str",
+        "value": "OPENAI_API_KEY",
+        "_input_type": "SecretStrInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "password": true,
+        "load_from_db": true,
+        "input_types": []
+       },
+       "input_value": {
+        "name": "input_value",
+        "display_name": "Input",
+        "type": "str",
+        "value": "",
+        "_input_type": "MessageInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "Message"
+        ]
+       },
+       "system_message": {
+        "name": "system_message",
+        "display_name": "System Message",
+        "type": "str",
+        "value": "You are terse.",
+        "_input_type": "MultilineInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "multiline": true,
+        "input_types": [
+         "Message"
+        ]
+       },
+       "stream": {
+        "name": "stream",
+        "display_name": "Stream",
+        "type": "bool",
+        "value": false,
+        "_input_type": "BoolInput",
+        "show": true,
+        "required": false,
+        "advanced": true,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false
+       },
+       "temperature": {
+        "name": "temperature",
+        "display_name": "Temperature",
+        "type": "slider",
+        "value": 0.1,
+        "_input_type": "SliderInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false
+       }
+      },
+      "outputs": [
+       {
+        "name": "text_output",
+        "display_name": "Model Response",
+        "method": "text_response",
+        "types": [
+         "Message"
+        ],
+        "selected": "Message",
+        "cache": true,
+        "allows_loop": false,
+        "group_outputs": false,
+        "tool_mode": true,
+        "value": "__UNDEFINED__"
+       },
+       {
+        "name": "model_output",
+        "display_name": "Language Model",
+        "method": "build_model",
+        "types": [
+         "LanguageModel"
+        ],
+        "selected": "LanguageModel",
+        "cache": true,
+        "allows_loop": false,
+        "group_outputs": false,
+        "tool_mode": true,
+        "value": "__UNDEFINED__"
+       }
+      ],
+      "base_classes": [
+       "LanguageModel",
+       "Message"
+      ],
+      "display_name": "Language Model",
+      "description": "Language Model",
+      "documentation": "",
+      "icon": "code",
+      "field_order": [
+       "model",
+       "api_key",
+       "input_value",
+       "system_message",
+       "stream",
+       "temperature"
+      ],
+      "beta": false,
+      "legacy": false,
+      "frozen": false,
+      "tool_mode": false,
+      "metadata": {
+       "module": "lfx.components.x.LanguageModelComponent",
+       "component_class_name": "LanguageModelComponent"
+      },
+      "custom_fields": {},
+      "output_types": [],
+      "conditional_paths": [],
+      "lf_version": "1.8.0"
+     }
+    }
+   },
+   {
+    "id": "ChatOutput-Nn1Op",
+    "type": "genericNode",
+    "position": {
+     "x": 900,
+     "y": 100
+    },
+    "data": {
+     "id": "ChatOutput-Nn1Op",
+     "type": "ChatOutput",
+     "display_name": "Chat Output",
+     "selected_output": "message",
+     "node": {
+      "template": {
+       "_type": "Component",
+       "code": {
+        "type": "code",
+        "name": "code",
+        "value": "# elided",
+        "required": true,
+        "show": true,
+        "advanced": true,
+        "dynamic": true,
+        "multiline": true,
+        "password": false,
+        "list": false,
+        "fileTypes": [],
+        "placeholder": "",
+        "title_case": false,
+        "info": ""
+       },
+       "input_value": {
+        "name": "input_value",
+        "display_name": "Inputs",
+        "type": "other",
+        "value": "",
+        "_input_type": "HandleInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "Data",
+         "JSON",
+         "DataFrame",
+         "Table",
+         "Message"
+        ]
+       },
+       "should_store_message": {
+        "name": "should_store_message",
+        "display_name": "Store Messages",
+        "type": "bool",
+        "value": true,
+        "_input_type": "BoolInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false
+       },
+       "sender": {
+        "name": "sender",
+        "display_name": "Sender Type",
+        "type": "str",
+        "value": "Machine",
+        "_input_type": "DropdownInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "options": [
+         "Machine",
+         "User"
+        ]
+       },
+       "sender_name": {
+        "name": "sender_name",
+        "display_name": "Sender Name",
+        "type": "str",
+        "value": "AI",
+        "_input_type": "MessageTextInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "Message"
+        ]
+       },
+       "data_template": {
+        "name": "data_template",
+        "display_name": "Data Template",
+        "type": "str",
+        "value": "{text}",
+        "_input_type": "MessageTextInput",
+        "show": true,
+        "required": false,
+        "advanced": false,
+        "dynamic": false,
+        "info": "",
+        "placeholder": "",
+        "list": false,
+        "title_case": false,
+        "input_types": [
+         "Message"
+        ]
+       }
+      },
+      "outputs": [
+       {
+        "name": "message",
+        "display_name": "Output Message",
+        "method": "message_response",
+        "types": [
+         "Message"
+        ],
+        "selected": "Message",
+        "cache": true,
+        "allows_loop": false,
+        "group_outputs": false,
+        "tool_mode": true,
+        "value": "__UNDEFINED__"
+       }
+      ],
+      "base_classes": [
+       "Message"
+      ],
+      "display_name": "Chat Output",
+      "description": "Chat Output",
+      "documentation": "",
+      "icon": "code",
+      "field_order": [
+       "input_value",
+       "should_store_message",
+       "sender",
+       "sender_name",
+       "data_template"
+      ],
+      "beta": false,
+      "legacy": false,
+      "frozen": false,
+      "tool_mode": false,
+      "metadata": {
+       "module": "lfx.components.x.ChatOutput",
+       "component_class_name": "ChatOutput"
+      },
+      "custom_fields": {},
+      "output_types": [],
+      "conditional_paths": [],
+      "lf_version": "1.8.0"
+     }
+    }
+   }
+  ],
+  "edges": [
+   {
+    "id": "reactflow__edge-ChatInput-aB3dE{œdataTypeœ:œChatInputœ,œidœ:œChatInput-aB3dEœ,œnameœ:œmessageœ,œoutput_typesœ:[œMessageœ]}-Prompt-Fg7hI{œfieldNameœ:œquestionœ,œidœ:œPrompt-Fg7hIœ,œinputTypesœ:[œMessageœ,œTextœ],œtypeœ:œstrœ}",
+    "source": "ChatInput-aB3dE",
+    "target": "Prompt-Fg7hI",
+    "sourceHandle": "{œdataTypeœ:œChatInputœ,œidœ:œChatInput-aB3dEœ,œnameœ:œmessageœ,œoutput_typesœ:[œMessageœ]}",
+    "targetHandle": "{œfieldNameœ:œquestionœ,œidœ:œPrompt-Fg7hIœ,œinputTypesœ:[œMessageœ,œTextœ],œtypeœ:œstrœ}",
+    "data": {
+     "sourceHandle": {
+      "dataType": "ChatInput",
+      "id": "ChatInput-aB3dE",
+      "name": "message",
+      "output_types": [
+       "Message"
+      ]
+     },
+     "targetHandle": {
+      "fieldName": "question",
+      "id": "Prompt-Fg7hI",
+      "inputTypes": [
+       "Message",
+       "Text"
+      ],
+      "type": "str"
+     }
+    },
+    "animated": false,
+    "selected": false,
+    "className": ""
+   },
+   {
+    "id": "reactflow__edge-Prompt-Fg7hI{œdataTypeœ:œPromptœ,œidœ:œPrompt-Fg7hIœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-LanguageModelComponent-Jk9Lm{œfieldNameœ:œinput_valueœ,œidœ:œLanguageModelComponent-Jk9Lmœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+    "source": "Prompt-Fg7hI",
+    "target": "LanguageModelComponent-Jk9Lm",
+    "sourceHandle": "{œdataTypeœ:œPromptœ,œidœ:œPrompt-Fg7hIœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}",
+    "targetHandle": "{œfieldNameœ:œinput_valueœ,œidœ:œLanguageModelComponent-Jk9Lmœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+    "data": {
+     "sourceHandle": {
+      "dataType": "Prompt",
+      "id": "Prompt-Fg7hI",
+      "name": "prompt",
+      "output_types": [
+       "Message"
+      ]
+     },
+     "targetHandle": {
+      "fieldName": "input_value",
+      "id": "LanguageModelComponent-Jk9Lm",
+      "inputTypes": [
+       "Message"
+      ],
+      "type": "str"
+     }
+    },
+    "animated": false,
+    "selected": false,
+    "className": ""
+   },
+   {
+    "id": "reactflow__edge-LanguageModelComponent-Jk9Lm{œdataTypeœ:œLanguageModelComponentœ,œidœ:œLanguageModelComponent-Jk9Lmœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}-ChatOutput-Nn1Op{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-Nn1Opœ,œinputTypesœ:[œDataœ,œJSONœ,œDataFrameœ,œTableœ,œMessageœ],œtypeœ:œotherœ}",
+    "source": "LanguageModelComponent-Jk9Lm",
+    "target": "ChatOutput-Nn1Op",
+    "sourceHandle": "{œdataTypeœ:œLanguageModelComponentœ,œidœ:œLanguageModelComponent-Jk9Lmœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}",
+    "targetHandle": "{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-Nn1Opœ,œinputTypesœ:[œDataœ,œJSONœ,œDataFrameœ,œTableœ,œMessageœ],œtypeœ:œotherœ}",
+    "data": {
+     "sourceHandle": {
+      "dataType": "LanguageModelComponent",
+      "id": "LanguageModelComponent-Jk9Lm",
+      "name": "text_output",
+      "output_types": [
+       "Message"
+      ]
+     },
+     "targetHandle": {
+      "fieldName": "input_value",
+      "id": "ChatOutput-Nn1Op",
+      "inputTypes": [
+       "Data",
+       "JSON",
+       "DataFrame",
+       "Table",
+       "Message"
+      ],
+      "type": "other"
+     }
+    },
+    "animated": false,
+    "selected": false,
+    "className": ""
+   }
+  ],
+  "viewport": {
+   "x": 0,
+   "y": 0,
+   "zoom": 1
+  }
+ }
+}

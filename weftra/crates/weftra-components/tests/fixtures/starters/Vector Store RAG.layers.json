@@ -1,0 +1,30 @@
+{
+  "layers": [
+    [
+      "ChatInput-baFmX"
+    ],
+    [
+      "Knowledge-vLJOb"
+    ],
+    [
+      "parser-DLIFC"
+    ],
+    [
+      "Prompt-KZQCQ"
+    ],
+    [
+      "Agent-F0Dv0"
+    ],
+    [
+      "ChatOutput-Xu65b"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-baFmX",
+    "Prompt-KZQCQ",
+    "ChatOutput-Xu65b",
+    "parser-DLIFC",
+    "Knowledge-vLJOb",
+    "Agent-F0Dv0"
+  ]
+}

@@ -1,0 +1,205 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/home.css';
+
+const repo = 'https://github.com/Liceron/weftra';
+const install = 'cargo run --release -p weftra-server --bin weftra';
+
+const steps = [
+	{
+		title: 'Start Weftra',
+		text: 'One binary and a SQLite file.',
+		code: `git clone ${repo} && cd weftra
+(cd weftra/web && npm ci && npm run build)
+cargo run --release -p weftra-server --bin weftra -- \\
+  --static-dir weftra/web/dist --starters-dir weftra/fixtures/starters`,
+		cap: 'Open http://localhost:7860. On your own machine you are signed in automatically.',
+	},
+	{
+		title: 'Make a flow',
+		text: 'From a template, the palette, or a file.',
+		code: `1. Pick one of 27 templates, or start blank
+2. Drag components from the palette onto the canvas
+3. Connect outputs to inputs; port colours show what fits
+
+Have flows saved as Langflow JSON?
+Import them from the home screen and they open as they are.`,
+		cap: 'About 265 built-in components: models, agents, tools, vector stores, loaders and more.',
+	},
+	{
+		title: 'Run it and chat',
+		text: 'See what each piece did, and how long it took.',
+		code: `Run          every component shows its time
+Run log      a timeline of the whole run
+Playground   chat with the flow, one session per conversation`,
+		cap: "Click a component's time to see exactly what it produced.",
+	},
+	{
+		title: 'Call it from your app',
+		text: 'Every flow is an API, and can be an MCP tool.',
+		code: `curl -X POST 'http://localhost:7860/api/v1/run/<flow id>' \\
+  -H 'Content-Type: application/json' \\
+  -d '{"input_value": "Hello", "session_id": "my-session"}'`,
+		cap: 'The API button in the editor gives you this snippet for your flow in curl, Python or JavaScript.',
+	},
+];
+
+const facts = [
+	['One binary', 'The server and the studio ship together. Data lives in one SQLite file. No Python to install.'],
+	['Every step timed', 'Each run shows how long every component took, measured by the server.'],
+	['Flows you can keep', 'Export any flow as a file, import flows saved as Langflow JSON, and keep versions in the studio.'],
+];
+
+const node = (id: string, icon: string, title: string) => ({ id, icon, title });
+const demoNodes = [node('in', '✉', 'Chat input'), node('kb', '≡', 'Knowledge'), node('agent', '◆', 'Agent'), node('out', '➜', 'Chat output')];
+---
+
+<!doctype html>
+<html lang="en" data-product="weftra">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Weftra: build agents by connecting the pieces</title>
+		<meta
+			name="description"
+			content="Weftra is an open-source visual builder for AI agents and RAG flows. Connect the pieces on a canvas, chat with the result and call it as an API."
+		/>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script is:inline>
+			(() => {
+				const s = localStorage.getItem('starlight-theme');
+				const t = s === 'dark' || s === 'light' ? s : s === '' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.dataset.theme = t;
+			})();
+		</script>
+	</head>
+	<body>
+		<header class="top">
+			<div class="wrap">
+				<a class="wordmark" href="/">Weftra<i></i></a>
+				<nav aria-label="Main">
+					<a href="/docs/getting-started/">Docs</a>
+					<a href="#how">How it works</a>
+					<a href={repo}>GitHub</a>
+				</nav>
+				<span class="sp"></span>
+				<button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+				<a class="btn sm" href="/docs/getting-started/">Read the docs</a>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero">
+				<canvas id="loom" aria-hidden="true"></canvas>
+				<div class="wrap">
+					<div>
+						<h1>Build agents by connecting the pieces.</h1>
+						<p class="lede">
+							Drag a chat input, a model and your tools onto a canvas, wire them up and talk to the result. Weftra
+							runs it on a Rust engine and gives every flow an API.
+						</p>
+						<div class="cta">
+							<a class="btn pri" href="/docs/getting-started/">Get started</a>
+							<a class="btn" href="#how">How it works</a>
+						</div>
+						<div class="install"><span id="install-cmd"><b>$</b> {install}</span><button type="button" id="copy">Copy</button></div>
+					</div>
+
+					<div class="window" aria-label="Interactive demo of a flow">
+						<div class="wbar">
+							<span>Support agent</span><span class="sp"></span><span class="demo-label" id="tot">demo · drag the nodes</span>
+							<button class="run" id="run" type="button">Run</button>
+						</div>
+						<div class="canvas" id="cv">
+							<svg id="wires" aria-hidden="true"></svg>
+							{
+								demoNodes.map((n) => (
+									<div class="node" data-id={n.id}>
+										<span class="port i" />
+										<span class="port o" />
+										<b>
+											<span>{n.icon}</span>
+											{n.title}
+										</b>
+										<span class="chip">idle</span>
+									</div>
+								))
+							}
+						</div>
+						<div class="chat" id="chat" aria-live="polite"><div class="bub a">Ask a question, then press Send.</div></div>
+						<form class="composer" id="form">
+							<input id="q" value="How do I reset my password?" aria-label="Message" />
+							<button class="run" type="submit">Send</button>
+						</form>
+					</div>
+				</div>
+			</section>
+
+			<section class="block" id="how">
+				<div class="wrap">
+					<h2>How you use it</h2>
+					<p class="sub">From an empty canvas to an API your app can call.</p>
+					<div class="how">
+						<ol role="tablist" aria-label="Steps">
+							{
+								steps.map((s, i) => (
+									<li>
+										<button type="button" role="tab" data-step={i} aria-selected={i === 0 ? 'true' : 'false'}>
+											<span class="n">{i + 1}</span>
+											<span>
+												<b>{s.title}</b>
+												<span class="t">{s.text}</span>
+											</span>
+										</button>
+										<template id={`step-${i}`} data-code={s.code} data-cap={s.cap} />
+									</li>
+								))
+							}
+						</ol>
+						<div class="panel" role="tabpanel">
+							<pre id="panel-code">{steps[0].code}</pre>
+							<div class="cap" id="panel-cap">{steps[0].cap}</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="block">
+				<div class="wrap">
+					<h2>Small to run, quick to answer.</h2>
+					<div class="facts">
+						{
+							facts.map(([b, p]) => (
+								<div>
+									<b>{b}</b>
+									<p>{p}</p>
+								</div>
+							))
+						}
+					</div>
+					<div class="closing">
+						<p>Build your first flow in a few minutes.</p>
+						<a class="btn pri" href="/docs/getting-started/">Read the quickstart</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="wrap">
+				<span>Weftra is open source under Apache-2.0. Made by Liceron.</span>
+				<span class="sp"></span>
+				<a href="/docs/getting-started/">Docs</a>
+				<a href={repo}>GitHub</a>
+				<a href="https://warpra.liceron.in">Warpra, for agent graphs in code</a>
+			</div>
+		</footer>
+
+		<script>
+			import '../scripts/home.js';
+			import '../scripts/demo.js';
+		</script>
+	</body>
+</html>

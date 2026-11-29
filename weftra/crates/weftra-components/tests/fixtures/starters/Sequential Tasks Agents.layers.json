@@ -1,0 +1,32 @@
+{
+  "layers": [
+    [
+      "WebSearch-seq",
+      "ChatInput-NuUHZ"
+    ],
+    [
+      "Agent-b7nmW"
+    ],
+    [
+      "Agent-EQcU8"
+    ],
+    [
+      "Prompt-WvveL"
+    ],
+    [
+      "Agent-X1iAT"
+    ],
+    [
+      "ChatOutput-GWGKe"
+    ]
+  ],
+  "to_run": [
+    "Agent-EQcU8",
+    "Agent-X1iAT",
+    "Prompt-WvveL",
+    "ChatInput-NuUHZ",
+    "Agent-b7nmW",
+    "WebSearch-seq",
+    "ChatOutput-GWGKe"
+  ]
+}

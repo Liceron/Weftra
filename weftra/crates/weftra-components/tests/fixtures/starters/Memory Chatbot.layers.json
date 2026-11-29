@@ -1,0 +1,20 @@
+{
+  "layers": [
+    [
+      "MemoryBase-xePih",
+      "ChatInput-oQkLS"
+    ],
+    [
+      "Agent-AlLub"
+    ],
+    [
+      "ChatOutput-65zjS"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-oQkLS",
+    "ChatOutput-65zjS",
+    "Agent-AlLub",
+    "MemoryBase-xePih"
+  ]
+}

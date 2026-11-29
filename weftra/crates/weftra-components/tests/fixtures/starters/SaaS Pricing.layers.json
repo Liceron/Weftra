@@ -1,0 +1,20 @@
+{
+  "layers": [
+    [
+      "ChatInput-xlH2P",
+      "SQLComponent-NMSUa"
+    ],
+    [
+      "Agent-Zm0pK"
+    ],
+    [
+      "ChatOutput-9LXqX"
+    ]
+  ],
+  "to_run": [
+    "ChatOutput-9LXqX",
+    "Agent-Zm0pK",
+    "SQLComponent-NMSUa",
+    "ChatInput-xlH2P"
+  ]
+}

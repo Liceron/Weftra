@@ -1,0 +1,17 @@
+[package]
+name = "nexura-vectorstores"
+description = "Vector store connectors: in-memory, Qdrant, pgvector, Chroma, Pinecone, Weaviate, Milvus, Elasticsearch/OpenSearch, Redis, MongoDB Atlas, Astra DB, SQLite."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nexura-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+futures = { workspace = true }
+parking_lot = { workspace = true }
+uuid = { workspace = true, features = ["v5"] }

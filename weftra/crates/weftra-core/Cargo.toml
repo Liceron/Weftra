@@ -1,0 +1,20 @@
+[package]
+name = "weftra-core"
+description = "Visual flow engine: Langflow-compatible flow JSON, component trait and registry, graph build and execution, build events."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nexura-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+futures = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+indexmap = { workspace = true }
+tracing = { workspace = true }

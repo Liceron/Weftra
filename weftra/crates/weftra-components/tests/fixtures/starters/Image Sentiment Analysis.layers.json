@@ -1,0 +1,18 @@
+{
+  "layers": [
+    [
+      "ChatInput-7S2Wg"
+    ],
+    [
+      "LanguageModelComponent-KHx2J"
+    ],
+    [
+      "ChatOutput-Ou5RJ"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-7S2Wg",
+    "ChatOutput-Ou5RJ",
+    "LanguageModelComponent-KHx2J"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "layers": [
+    [
+      "MemoryBase-lgwzl",
+      "URLComponent-P2u21",
+      "ChatInput-PxRxr"
+    ],
+    [
+      "Agent-I0nts"
+    ],
+    [
+      "ChatOutput-c7KeD"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-PxRxr",
+    "Agent-I0nts",
+    "URLComponent-P2u21",
+    "MemoryBase-lgwzl",
+    "ChatOutput-c7KeD"
+  ]
+}

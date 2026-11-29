@@ -1,0 +1,28 @@
+{
+  "layers": [
+    [
+      "WebSearch-mr",
+      "ChatInput-OSw5o"
+    ],
+    [
+      "Agent-Hz2it"
+    ],
+    [
+      "StructuredOutput-zfjb9"
+    ],
+    [
+      "ParserComponent-8lfAE"
+    ],
+    [
+      "ChatOutput-tjFWM"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-OSw5o",
+    "ChatOutput-tjFWM",
+    "Agent-Hz2it",
+    "ParserComponent-8lfAE",
+    "StructuredOutput-zfjb9",
+    "WebSearch-mr"
+  ]
+}

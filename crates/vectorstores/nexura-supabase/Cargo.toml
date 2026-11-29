@@ -1,0 +1,19 @@
+[package]
+name = "nexura-supabase"
+description = "Supabase (PostgREST + pgvector RPC) vector store connector implementing nexura_core::VectorStore."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nexura-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+parking_lot = { workspace = true }
+percent-encoding = { workspace = true }
+
+[dev-dependencies]
+nexura-vectorstores = { workspace = true }

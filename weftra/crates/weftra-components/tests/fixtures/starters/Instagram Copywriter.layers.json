@@ -1,0 +1,24 @@
+{
+  "layers": [
+    [
+      "WebSearch-ig",
+      "ChatInput-jcKwH"
+    ],
+    [
+      "Agent-caption"
+    ],
+    [
+      "Agent-MnLtf"
+    ],
+    [
+      "ChatOutput-xm3UQ"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-jcKwH",
+    "Agent-caption",
+    "WebSearch-ig",
+    "ChatOutput-xm3UQ",
+    "Agent-MnLtf"
+  ]
+}

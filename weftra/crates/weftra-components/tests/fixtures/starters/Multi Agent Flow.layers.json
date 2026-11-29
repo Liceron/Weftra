@@ -1,0 +1,26 @@
+{
+  "layers": [
+    [
+      "ChatInput-pNKvO"
+    ],
+    [
+      "Agent-maf-1"
+    ],
+    [
+      "Agent-maf-2"
+    ],
+    [
+      "Agent-maf-3"
+    ],
+    [
+      "ChatOutput-WSW39"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-pNKvO",
+    "ChatOutput-WSW39",
+    "Agent-maf-1",
+    "Agent-maf-2",
+    "Agent-maf-3"
+  ]
+}

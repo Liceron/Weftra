@@ -1,0 +1,34 @@
+{
+  "layers": [
+    [
+      "ChatInput-S2wgk"
+    ],
+    [
+      "WebSearch-ca"
+    ],
+    [
+      "BatchRun-ca"
+    ],
+    [
+      "Parser-ca"
+    ],
+    [
+      "Agent-ZH2Rd"
+    ],
+    [
+      "ChatOutput-jNfAw"
+    ],
+    [
+      "SaveToFile-VVVVb"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-S2wgk",
+    "WebSearch-ca",
+    "BatchRun-ca",
+    "Parser-ca",
+    "Agent-ZH2Rd",
+    "ChatOutput-jNfAw",
+    "SaveToFile-VVVVb"
+  ]
+}

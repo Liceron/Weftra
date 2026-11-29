@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1.7
+# OPTIONAL image: the weftra image plus a Python venv with lfx, for Python custom
+# components (spec 10, 2.8.2). The default image (deploy/Dockerfile) never contains Python.
+#
+#   docker build -f deploy/Dockerfile --build-arg PACKAGE=weftra-server --build-arg BIN=weftra --build-arg WEB_UI=1 -t liceron/weftra .
+#   docker build -f deploy/weftra/Dockerfile.python --build-arg BASE=liceron/weftra --build-arg LFX_VERSION=1.13.4 -t liceron/weftra-python .
+#
+# The feature stays OFF in this image too: enable it at run time with WEFTRA_PYTHON_COMPONENTS=true
+# (WEFTRA_PYTHON already points at the venv). Component code runs as the container user: not a sandbox.
+ARG BASE=liceron/weftra
+FROM ${BASE}
+ARG LFX_VERSION=1.13.4
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv \
+    && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv /opt/lfx \
+    && /opt/lfx/bin/pip install --no-cache-dir "lfx==${LFX_VERSION}"
+ENV WEFTRA_PYTHON=/opt/lfx/bin/python
+USER nexura

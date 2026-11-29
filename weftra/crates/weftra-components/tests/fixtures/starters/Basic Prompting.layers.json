@@ -1,0 +1,20 @@
+{
+  "layers": [
+    [
+      "Prompt-t2oaK",
+      "ChatInput-b6UCc"
+    ],
+    [
+      "LanguageModelComponent-FLeYF"
+    ],
+    [
+      "ChatOutput-yK0AU"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-b6UCc",
+    "Prompt-t2oaK",
+    "ChatOutput-yK0AU",
+    "LanguageModelComponent-FLeYF"
+  ]
+}

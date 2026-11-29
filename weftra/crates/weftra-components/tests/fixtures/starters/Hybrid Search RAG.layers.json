@@ -1,0 +1,26 @@
+{
+  "layers": [
+    [
+      "ChatInput-ozpcK"
+    ],
+    [
+      "Agent-hsr"
+    ],
+    [
+      "AstraDB-AkDya"
+    ],
+    [
+      "ParserComponent-TR5bm"
+    ],
+    [
+      "ChatOutput-iP7gL"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-ozpcK",
+    "Agent-hsr",
+    "AstraDB-AkDya",
+    "ParserComponent-TR5bm",
+    "ChatOutput-iP7gL"
+  ]
+}

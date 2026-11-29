@@ -1,0 +1,29 @@
+{
+  "layers": [
+    [
+      "ChatInput-MBlfD"
+    ],
+    [
+      "ArXivComponent-zGqWh"
+    ],
+    [
+      "ArXivComponent-zGqWh",
+      "LanguageModelComponent-ps5yd"
+    ],
+    [
+      "LoopComponent-E7Ur0"
+    ],
+    [
+      "ChatOutput-scvYG",
+      "ParserComponent-V2o48"
+    ]
+  ],
+  "to_run": [
+    "ArXivComponent-zGqWh",
+    "ChatOutput-scvYG",
+    "ChatInput-MBlfD",
+    "LanguageModelComponent-ps5yd",
+    "LoopComponent-E7Ur0",
+    "ParserComponent-V2o48"
+  ]
+}

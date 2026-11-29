@@ -1,0 +1,30 @@
+[package]
+name = "nexura-knowledge"
+description = "Knowledge bases and RAG for Nexura: ingestion, chunking, embedding, hybrid retrieval (vector + full-text with RRF), citations."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nexura-core = { workspace = true }
+nexura-vectorstores = { workspace = true }
+nexura-text = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+regex = { workspace = true }
+sha2 = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+futures = { workspace = true }
+sqlx = { workspace = true }
+# Explicit versions (not in [workspace.dependencies]); MSRV 1.85 compatible, pure Rust.
+lopdf = "0.42.0"
+zip = { version = "7.3.0", default-features = false, features = ["deflate-flate2"] }
+unicode-normalization = "0.1.26"
+
+[dev-dependencies]
+nexura-llm = { workspace = true }
+tempfile = { workspace = true }

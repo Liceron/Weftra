@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>.m{fill:none;stroke:#4F46E5}.f{fill:#4F46E5}@media (prefers-color-scheme: dark){.m{stroke:#818CF8}.f{fill:#818CF8}}</style>
+  <rect class="f" x="2" y="4" width="11" height="11" rx="3"/>
+  <rect class="m" x="19" y="17" width="11" height="11" rx="3" stroke-width="2.5"/>
+  <path class="m" d="M13 9.5h3.5a4 4 0 0 1 4 4V17" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

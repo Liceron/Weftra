@@ -1,0 +1,22 @@
+{
+  "layers": [
+    [
+      "File-NGW2N"
+    ],
+    [
+      "Agent-6rJWA"
+    ],
+    [
+      "ParserComponent-n2EXF"
+    ],
+    [
+      "ChatOutput-3jUr2"
+    ]
+  ],
+  "to_run": [
+    "ChatOutput-3jUr2",
+    "ParserComponent-n2EXF",
+    "File-NGW2N",
+    "Agent-6rJWA"
+  ]
+}

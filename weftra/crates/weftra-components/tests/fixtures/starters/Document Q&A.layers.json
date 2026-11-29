@@ -1,0 +1,30 @@
+{
+  "layers": [
+    [
+      "ChatInput-docqa"
+    ],
+    [
+      "KnowledgeRetrieve-docqa"
+    ],
+    [
+      "Parser-docqa"
+    ],
+    [
+      "Prompt-docqa"
+    ],
+    [
+      "Agent-docqa"
+    ],
+    [
+      "ChatOutput-9SFlE"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-docqa",
+    "Prompt-docqa",
+    "KnowledgeRetrieve-docqa",
+    "Parser-docqa",
+    "Agent-docqa",
+    "ChatOutput-9SFlE"
+  ]
+}

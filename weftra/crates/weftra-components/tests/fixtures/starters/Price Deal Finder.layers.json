@@ -1,0 +1,24 @@
+{
+  "layers": [
+    [
+      "MemoryBase-ZXkU1",
+      "URLComponent-8euql",
+      "UnifiedWebSearch-2lKIk",
+      "ChatInput-rVv7H"
+    ],
+    [
+      "Agent-4ux6k"
+    ],
+    [
+      "ChatOutput-FpPme"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-rVv7H",
+    "ChatOutput-FpPme",
+    "Agent-4ux6k",
+    "UnifiedWebSearch-2lKIk",
+    "URLComponent-8euql",
+    "MemoryBase-ZXkU1"
+  ]
+}

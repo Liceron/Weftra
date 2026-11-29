@@ -1,0 +1,22 @@
+{
+  "layers": [
+    [
+      "ChatInput-z2rit"
+    ],
+    [
+      "Knowledge-Y8gm2"
+    ],
+    [
+      "parser-h3mx9"
+    ],
+    [
+      "ChatOutput-QRg8s"
+    ]
+  ],
+  "to_run": [
+    "ChatInput-z2rit",
+    "ChatOutput-QRg8s",
+    "Knowledge-Y8gm2",
+    "parser-h3mx9"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "layers": [
+    [
+      "WebSearch-dra",
+      "ChatInput-iYW45"
+    ],
+    [
+      "Agent-plan"
+    ],
+    [
+      "Prompt-rQ5Up"
+    ],
+    [
+      "Agent-mIgZ5"
+    ],
+    [
+      "Prompt-aHVYv"
+    ],
+    [
+      "Agent-synth"
+    ],
+    [
+      "ChatOutput-gZuRk"
+    ]
+  ],
+  "to_run": [
+    "Prompt-rQ5Up",
+    "ChatInput-iYW45",
+    "Prompt-aHVYv",
+    "ChatOutput-gZuRk",
+    "Agent-mIgZ5",
+    "Agent-plan",
+    "Agent-synth",
+    "WebSearch-dra"
+  ]
+}

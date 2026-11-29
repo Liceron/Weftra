@@ -1,0 +1,17 @@
+{"event":"vertices_sorted","data":{"ids":["ChatInput-1"],"to_run":["ChatInput-1","Mid-1","ChatOutput-1"]}}
+
+{"event":"build_start","data":{}}
+
+{"event":"build_start","data":{"id":"ChatInput-1"}}
+
+{"event":"add_message","data":{"text":"hi","sender":"User","sender_name":"User","session_id":"b31c52f8-731c-4bd6-9ae0-58ac0780f706_dae831c7-1378-4cac-8fba-9dde29339b89","flow_id":"dae831c7-1378-4cac-8fba-9dde29339b89","component_id":"ChatInput-1","timestamp":"2026-11-28T15:25:10.793Z","files":[],"error":false,"edit":false,"properties":{"state":"complete","source":{"id":"ChatInput-1","display_name":"Chat Input","source":"ChatInput"}},"content_blocks":[],"id":"3e4afaa2-0bd6-4fcd-8a8f-c136ccc9e0f0"}}
+
+{"event":"end_vertex","data":{"build_data":{"id":"ChatInput-1","valid":true,"params":"{\"input_value\":\"hi\",\"session_id\":\"b31c52f8-731c-4bd6-9ae0-58ac0780f706_dae831c7-1378-4cac-8fba-9dde29339b89\"}","inactivated_vertices":[],"next_vertices_ids":["Mid-1"],"top_level_vertices":["Mid-1"],"timestamp":"2026-11-28T15:25:10.794Z","data":{"results":{"message":{"text":"hi","sender":"User","sender_name":"User","session_id":"b31c52f8-731c-4bd6-9ae0-58ac0780f706_dae831c7-1378-4cac-8fba-9dde29339b89","flow_id":"dae831c7-1378-4cac-8fba-9dde29339b89","component_id":"ChatInput-1","timestamp":"2026-11-28T15:25:10.793Z","files":[],"error":false,"edit":false,"properties":{"state":"complete","source":{"id":"ChatInput-1","display_name":"Chat Input","source":"ChatInput"}},"content_blocks":[],"id":"3e4afaa2-0bd6-4fcd-8a8f-c136ccc9e0f0"}},"outputs":{"message":{"message":{"text":"hi","sender":"User","sender_name":"User","session_id":"b31c52f8-731c-4bd6-9ae0-58ac0780f706_dae831c7-1378-4cac-8fba-9dde29339b89","flow_id":"dae831c7-1378-4cac-8fba-9dde29339b89","component_id":"ChatInput-1","timestamp":"2026-11-28T15:25:10.793Z","files":[],"error":false,"edit":false,"properties":{"state":"complete","source":{"id":"ChatInput-1","display_name":"Chat Input","source":"ChatInput"}},"content_blocks":[],"id":"3e4afaa2-0bd6-4fcd-8a8f-c136ccc9e0f0"},"type":"message"}},"logs":{},"message":{},"artifacts":{"message":{"repr":"hi","raw":{"text":"hi","sender":"User","sender_name":"User","session_id":"b31c52f8-731c-4bd6-9ae0-58ac0780f706_dae831c7-1378-4cac-8fba-9dde29339b89","flow_id":"dae831c7-1378-4cac-8fba-9dde29339b89","component_id":"ChatInput-1","timestamp":"2026-11-28T15:25:10.793Z","files":[],"error":false,"edit":false,"properties":{"state":"complete","source":{"id":"ChatInput-1","display_name":"Chat Input","source":"ChatInput"}},"content_blocks":[],"id":"3e4afaa2-0bd6-4fcd-8a8f-c136ccc9e0f0"},"type":"message"}},"timedelta":0.000165862,"duration":"0 ms","used_frozen_result":false,"token_usage":null}},"output_meta":{"message":{"display_name":"Chat Message","types":["Message"]}}}}
+
+{"event":"build_start","data":{"id":"Mid-1"}}
+
+{"event":"end_vertex","data":{"build_data":{"id":"Mid-1","valid":false,"params":"invalid input 'ms': cannot convert \"not a number\" to a number","inactivated_vertices":[],"next_vertices_ids":[],"top_level_vertices":[],"timestamp":"2026-11-28T15:25:10.794Z","data":{"results":{},"outputs":{"out":{"message":{"errorMessage":"invalid input 'ms': cannot convert \"not a number\" to a number","stackTrace":""},"type":"error"}},"logs":{},"message":{},"artifacts":{},"timedelta":0.00004166,"duration":"0 ms","used_frozen_result":false,"token_usage":null}},"output_meta":{"out":{"display_name":"Out","types":["Message"]}}}}
+
+{"event":"end","data":{"build_duration":0.000207522}}
+
+

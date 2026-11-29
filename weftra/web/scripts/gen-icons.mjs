@@ -1,0 +1,97 @@
+// Generate src/lib/icons.gen.ts: the icon subset the studio ships.
+//
+//   node scripts/gen-icons.mjs                      # regenerate from scripts/icon-names.json
+//   node scripts/gen-icons.mjs --catalog URL TOKEN  # first refresh icon-names.json from a running server's /api/v1/all
+//
+// Sources (both devDependencies, nothing fetched at runtime):
+//   lucide-static  (ISC)  outline glyphs, looked up by name or kebab-case name
+//   simple-icons   (CC0)  brand logos, looked up by lower-cased name (brand names are trademarks of their owners;
+//                         they are shown only to identify the integration)
+// Names that match neither are left out; the app falls back to the component's category icon.
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..");
+const LUCIDE = join(root, "node_modules/lucide-static/icons");
+const SIMPLE = join(root, "node_modules/simple-icons");
+const namesFile = join(here, "icon-names.json");
+
+/** Glyphs the studio chrome and the category system use, always included. */
+export const UI_ICONS = [
+  "activity", "arrow-down-wide-narrow", "arrow-up", "at-sign", "binary", "blocks", "bot", "box", "braces", "brain", "calculator",
+  "check", "chevron-down", "chevron-left", "chevron-right", "chevron-up", "circle-alert", "circle-check", "circle-dashed", "clock", "code-xml",
+  "copy", "corner-down-right", "database", "download", "ellipsis", "external-link", "eye", "file-text", "folder", "folder-plus",
+  "gauge", "git-branch", "globe", "hammer", "history", "key-round", "layers", "layout-grid", "layout-template", "library", "link",
+  "list", "loader", "lock", "lock-open", "log-out", "maximize-2", "message-square-share", "message-square-text", "messages-square",
+  "minimize-2", "minus", "monitor", "moon", "package", "panel-bottom", "paperclip", "pencil", "pin", "play", "plug", "plus",
+  "redo-2", "refresh-cw", "scan", "scroll-text", "search", "send", "settings", "settings-2", "share-2", "shield", "sliders-horizontal",
+  "sparkles", "square", "sticky-note", "sun", "table", "timer", "trash-2", "triangle-alert", "type", "undo-2", "upload", "user",
+  "users", "wand-sparkles", "workflow", "wrench", "x", "zap", "zoom-in", "zoom-out",
+];
+
+/** Catalog icon names that differ from the Simple Icons slug. */
+const BRAND_ALIAS = {
+  googlegenerativeai: "googlegemini", tavilyicon: "tavily", mcp: "modelcontextprotocol", serpsearch: "serpapi",
+  notiondirectoryloader: "notion", vertexai: "googlecloud", ollamaembeddings: "ollama",
+};
+
+const kebab = (n) => n.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/[_\s]+/g, "-").toLowerCase();
+export const normKey = (n) => n.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+async function refreshNames(url, token) {
+  const r = await fetch(`${url.replace(/\/$/, "")}/api/v1/all`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (!r.ok) throw new Error(`catalog: HTTP ${r.status}`);
+  const cat = await r.json();
+  const names = new Set(existsSync(namesFile) ? JSON.parse(readFileSync(namesFile, "utf8")) : []);
+  for (const comps of Object.values(cat)) for (const c of Object.values(comps)) if (c.icon) names.add(c.icon);
+  writeFileSync(namesFile, JSON.stringify([...names].sort(), null, 0) + "\n");
+}
+
+function lucide(name) {
+  for (const n of [name, kebab(name)]) {
+    const p = join(LUCIDE, `${n}.svg`);
+    if (existsSync(p)) {
+      const inner = readFileSync(p, "utf8").match(/<svg[^>]*>([\s\S]*)<\/svg>/)[1];
+      return inner.replace(/\s+/g, " ").replace(/> </g, "><").trim();
+    }
+  }
+  return null;
+}
+
+const brandMeta = new Map(JSON.parse(readFileSync(join(SIMPLE, "data/simple-icons.json"), "utf8")).map((e) => [e.slug ?? normKey(e.title), e]));
+function brand(name) {
+  const key = normKey(name);
+  const slug = BRAND_ALIAS[key] ?? key.replace(/icon$/, "");
+  const p = join(SIMPLE, "icons", `${slug}.svg`);
+  if (!existsSync(p)) return null;
+  const d = readFileSync(p, "utf8").match(/<path d="([^"]+)"/)[1];
+  return { d, c: `#${brandMeta.get(slug)?.hex ?? "64748B"}` };
+}
+
+const args = process.argv.slice(2);
+if (args[0] === "--catalog") await refreshNames(args[1], args[2]);
+const names = JSON.parse(readFileSync(namesFile, "utf8"));
+const out = {};
+let glyphs = 0, brands = 0;
+const missing = [];
+for (const n of [...UI_ICONS, ...names]) {
+  const key = normKey(n);
+  if (out[key]) continue;
+  const g = lucide(n);
+  if (g) { out[key] = { g }; glyphs++; continue; }
+  const b = brand(n);
+  if (b) { out[key] = { b: b.d, c: b.c }; brands++; continue; }
+  missing.push(n);
+}
+const body = Object.entries(out).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`).join("\n");
+writeFileSync(join(root, "src/lib/icons.gen.ts"), `// Generated by scripts/gen-icons.mjs; do not edit. Lucide (ISC) glyphs and Simple Icons (CC0) brand marks.
+// ${glyphs} glyphs, ${brands} brand marks. Names without an icon (category fallback applies): ${missing.length}.
+export type IconDef = { g: string } | { b: string; c: string };
+export const ICONS: Record<string, IconDef> = {
+${body}
+};
+`);
+console.log(`icons.gen.ts: ${glyphs} glyphs, ${brands} brands, ${missing.length} names fall back`);
+

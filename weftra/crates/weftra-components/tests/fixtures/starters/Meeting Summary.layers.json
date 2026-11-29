@@ -1,0 +1,26 @@
+{
+  "layers": [
+    [
+      "ChatInput-GybWj",
+      "MemoryBase-meeting",
+      "AAITranscriber-ms"
+    ],
+    [
+      "Prompt-AMW8y"
+    ],
+    [
+      "Agent-summary"
+    ],
+    [
+      "ChatOutput-9KeOi"
+    ]
+  ],
+  "to_run": [
+    "Prompt-AMW8y",
+    "ChatOutput-9KeOi",
+    "AAITranscriber-ms",
+    "Agent-summary",
+    "MemoryBase-meeting",
+    "ChatInput-GybWj"
+  ]
+}

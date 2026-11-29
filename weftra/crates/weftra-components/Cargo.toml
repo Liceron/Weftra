@@ -1,0 +1,114 @@
+[package]
+name = "weftra-components"
+description = "Built-in weftra components: inputs/outputs, models, embeddings, vector stores, tools, logic, agents."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["openai", "anthropic", "gemini", "ollama", "cohere", "bedrock", "qdrant", "chroma", "pinecone", "weaviate", "milvus", "elastic", "astra", "pgvector", "redis", "mongodb", "azure", "xai", "perplexity", "nvidia", "huggingface", "vertex", "mcp", "knowledge", "sql", "watsonx", "hf-embeddings", "cassandra", "supabase", "a2a", "integrations", "ext-a", "ext-b", "ext-c", "ext-d", "ext-d-media"]
+# Provider clients. `openai` also provides the OpenAI-compatible presets (Groq, Mistral, DeepSeek, OpenRouter).
+openai = ["dep:nexura-openai"]
+anthropic = ["dep:nexura-anthropic"]
+gemini = ["dep:nexura-gemini"]
+ollama = ["dep:nexura-ollama"]
+cohere = ["dep:nexura-cohere"]
+bedrock = ["dep:nexura-bedrock"]
+qdrant = ["dep:nexura-qdrant"]
+chroma = ["dep:nexura-chroma"]
+# Vector stores (`VectorStore` backends behind the shared vector store components).
+pinecone = ["dep:nexura-pinecone"]
+weaviate = ["dep:nexura-weaviate"]
+milvus = ["dep:nexura-milvus"]
+# Elasticsearch and OpenSearch share one connector crate.
+elastic = ["dep:nexura-elastic"]
+astra = ["dep:nexura-astra"]
+pgvector = ["dep:nexura-pgvector"]
+# Redis vector store; the raw `redis` client backs Redis / Valkey chat memories (S2).
+redis = ["dep:nexura-redis", "dep:redis"]
+mongodb = ["dep:nexura-mongodb"]
+# OpenAI-compatible presets from nexura-openai (one feature per component family).
+azure = ["dep:nexura-openai"]
+xai = ["dep:nexura-openai"]
+perplexity = ["dep:nexura-openai"]
+nvidia = ["dep:nexura-openai", "dep:nexura-embeddings"]
+huggingface = ["dep:nexura-openai"]
+# Vertex AI through nexura-gemini.
+vertex = ["dep:nexura-gemini"]
+# Integrations: MCP client tools, knowledge base retrieval, read-only SQL (Postgres).
+mcp = ["dep:nexura-mcp"]
+# `KnowledgeBase` component (nexura-knowledge itself is always linked: the host-service traits use its types).
+knowledge = []
+sql = ["dep:nexura-connectors", "nexura-connectors/sql", "nexura-connectors/mysql", "dep:sqlx"]
+# Spec 10 provider / integration families.
+watsonx = ["dep:nexura-watsonx"]
+hf-embeddings = ["dep:nexura-embeddings"]
+cassandra = ["dep:nexura-cassandra"]
+supabase = ["dep:nexura-supabase"]
+a2a = ["dep:nexura-a2a"]
+integrations = ["dep:nexura-tools", "dep:nexura-connectors"]
+# Per-slice extension modules (spec 10, 6.2): each compiles independently of the others.
+ext-a = ["dep:nexura-guardrails"]
+ext-b = []
+ext-c = []
+ext-d = ["integrations", "mcp", "a2a", "vertex"]
+ext-d-media = []
+
+[dependencies]
+nexura-core = { workspace = true }
+nexura-llm = { workspace = true }
+nexura-text = { workspace = true }
+nexura-vectorstores = { workspace = true }
+nexura-agents = { workspace = true }
+weftra-core = { workspace = true }
+nexura-openai = { workspace = true, optional = true }
+nexura-anthropic = { workspace = true, optional = true }
+nexura-gemini = { workspace = true, optional = true }
+nexura-ollama = { workspace = true, optional = true }
+nexura-cohere = { workspace = true, optional = true }
+nexura-bedrock = { workspace = true, optional = true }
+nexura-qdrant = { workspace = true, optional = true }
+nexura-chroma = { workspace = true, optional = true }
+nexura-pinecone = { workspace = true, optional = true }
+nexura-weaviate = { workspace = true, optional = true }
+nexura-milvus = { workspace = true, optional = true }
+nexura-elastic = { workspace = true, optional = true }
+nexura-astra = { workspace = true, optional = true }
+nexura-pgvector = { workspace = true, optional = true }
+nexura-redis = { workspace = true, optional = true }
+nexura-mongodb = { workspace = true, optional = true }
+nexura-mcp = { workspace = true, optional = true }
+nexura-knowledge = { workspace = true }
+nexura-connectors = { workspace = true, optional = true }
+sqlx = { workspace = true, optional = true }
+nexura-watsonx = { workspace = true, optional = true }
+nexura-embeddings = { workspace = true, optional = true }
+nexura-cassandra = { workspace = true, optional = true }
+nexura-supabase = { workspace = true, optional = true }
+nexura-a2a = { workspace = true, optional = true }
+nexura-tools = { workspace = true, optional = true }
+nexura-guardrails = { workspace = true, optional = true }
+redis = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+futures = { workspace = true }
+regex = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+indexmap = { workspace = true }
+parking_lot = { workspace = true }
+url = { workspace = true }
+unicode-normalization = "0.1"
+chrono-tz = { workspace = true }
+quick-xml = { workspace = true }
+hmac = { workspace = true }
+sha2 = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio = { workspace = true }
